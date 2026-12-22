@@ -116,7 +116,7 @@ PORT=9090 dart run bin/server.dart
 HOST=0.0.0.0 dart run bin/server.dart
 
 # Compile a native binary
-dart compile exe bin/server.dart -o build/mockquid_server
+mkdir -p build && dart compile exe bin/server.dart -o build/mockquid_server
 
 # Run with Docker
 docker build . -t mockquid_server

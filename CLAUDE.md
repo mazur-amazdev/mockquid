@@ -26,7 +26,7 @@ dart test
 dart test test/server_test.dart
 
 # Compile native binary
-dart compile exe bin/server.dart -o build/mockquid_server
+mkdir -p build && dart compile exe bin/server.dart -o build/mockquid_server
 
 # Build for all platforms + embed into Flutter assets
 ./scripts/build_embedded_server.sh
