@@ -1,0 +1,35 @@
+name: Bug report
+description: Something doesn't work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: spec
+    attributes:
+      label: Minimal OpenAPI snippet
+      description: The smallest part of your spec that reproduces the problem (remove anything private).
+      render: yaml
+  - type: textarea
+    id: request
+    attributes:
+      label: Request and response
+      description: The request you sent and the response you got (e.g. curl output).
+      render: shell
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options: [Server (CLI / Docker), Desktop app]
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: OS, Mockquid version or commit, Dart/Flutter version

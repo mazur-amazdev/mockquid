@@ -1,0 +1,33 @@
+name: mockquid
+description: Desktop app for Mockquid, the OpenAPI mock server.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.7
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  http: ^1.2.2
+  file_picker: ^8.0.6
+  google_fonts: ^6.2.1
+  path_provider: ^2.1.4
+  uuid: ^4.4.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  generate: true
+  uses-material-design: true
+
+  assets:
+    - assets/mockquid_icon_256.png
+    - assets/server/macos/mockquid_server
+    - assets/server/linux/mockquid_server
+    - assets/server/windows/mockquid_server.exe

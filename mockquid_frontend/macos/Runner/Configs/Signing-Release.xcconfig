@@ -1,0 +1,5 @@
+// Local ad-hoc signing so anyone can build without an Apple developer team.
+// For distribution, override these with your own team and identity.
+CODE_SIGN_STYLE = Automatic
+CODE_SIGN_IDENTITY = -
+DEVELOPMENT_TEAM =

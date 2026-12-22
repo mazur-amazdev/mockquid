@@ -1,0 +1,4 @@
+#include "Warnings.xcconfig"
+
+// UI tests should not link app frameworks from Pods.
+OTHER_LDFLAGS =

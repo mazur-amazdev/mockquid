@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  server:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      - run: dart pub get
+      - run: dart format --output=none --set-exit-if-changed lib bin test
+      - run: dart analyze lib bin test
+      - run: dart test
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Build embedded server binaries
+        run: |
+          dart pub get
+          ./scripts/build_embedded_server.sh
+      - name: Test frontend
+        working-directory: mockquid_frontend
+        run: |
+          flutter pub get
+          flutter analyze --no-fatal-infos
+          flutter test
